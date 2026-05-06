@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reminder App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel">
+        <div class="header-row">
+          <div>
+            <p class="eyebrow">Free time planner</p>
+            <h1>Reminder App</h1>
+          </div>
+          <span id="apiStatus" class="status">Checking API</span>
+        </div>
+
+        <form id="reminderForm" class="form-grid">
+          <label>
+            Task title
+            <input id="title" name="title" type="text" placeholder="Study DBMS" required />
+          </label>
+
+          <label>
+            Date and time
+            <input id="start_time" name="start_time" type="datetime-local" required />
+          </label>
+
+          <label>
+            User
+            <select id="user_id" name="user_id"></select>
+          </label>
+
+          <label>
+            Remind before
+            <input id="remind_before_minutes" name="remind_before_minutes" type="number" min="0" value="30" />
+          </label>
+
+          <label class="full">
+            Description
+            <textarea id="description" name="description" rows="3" placeholder="What should I remember?"></textarea>
+          </label>
+
+          <div class="toggles full">
+            <label><input id="send_telegram" type="checkbox" checked /> Telegram</label>
+            <label><input id="send_calendar" type="checkbox" checked /> Google Calendar</label>
+            <label><input id="send_email" type="checkbox" /> Email</label>
+          </div>
+
+          <button type="submit" class="primary full">Add reminder</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="header-row">
+          <div>
+            <p class="eyebrow">Upcoming</p>
+            <h2>Tasks</h2>
+          </div>
+          <button id="refreshBtn" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="reminders" class="reminder-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
