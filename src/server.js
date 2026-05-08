@@ -5,6 +5,8 @@ require('dotenv').config();
 const usersRouter = require('./routes/users');
 const remindersRouter = require('./routes/reminders');
 const telegramRouter = require('./routes/telegram');
+const db = require('./db');
+const { startReminderScheduler } = require('./scheduler');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -28,6 +30,15 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`Reminder app running at http://localhost:${port}`);
-});
+db.initDatabase()
+  .then(() => {
+    startReminderScheduler();
+
+    app.listen(port, () => {
+      console.log(`Reminder app running at http://localhost:${port}`);
+    });
+  })
+  .catch((error) => {
+    console.error('Failed to initialize database', error);
+    process.exit(1);
+  });

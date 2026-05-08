@@ -2,6 +2,8 @@ CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
+    password_hash TEXT,
+    auth_token TEXT UNIQUE,
     telegram_chat_id VARCHAR(50),
     created_at TIMESTAMP DEFAULT NOW()
 );
@@ -28,7 +30,3 @@ CREATE INDEX IF NOT EXISTS idx_reminders_start_time ON reminders(start_time);
 CREATE INDEX IF NOT EXISTS idx_reminders_pending
     ON reminders(start_time, is_sent)
     WHERE is_sent = false;
-
-INSERT INTO users (name, email, telegram_chat_id)
-VALUES ('Demo User', 'demo@example.com', NULL)
-ON CONFLICT (email) DO NOTHING;
